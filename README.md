@@ -1,76 +1,24 @@
 # API Testing Basics with Postman
 
-## Project Overview
+A beginner API testing project. I built a Postman collection that exercises the four core HTTP methods (GET, POST, PUT, DELETE) against the free [JSONPlaceholder](https://jsonplaceholder.typicode.com/) REST API, and documented what each request should return.
 
-This project demonstrates my foundational understanding of API testing using Postman. I created and executed requests using the core HTTP methods: GET, POST, PUT, and DELETE.
+## Requests in the collection
 
-I used the free JSONPlaceholder API to practice sending requests, validating responses, and understanding how REST APIs behave.
+The collection is in `collections/jsonplaceholder-api-tests.json`. Base URL: `https://jsonplaceholder.typicode.com`
 
-This project is built from a QA perspective, focusing on verifying endpoint functionality, expected results, and response behavior.
+| # | Request | Method | Endpoint | Expected result |
+| --- | --- | --- | --- | --- |
+| 1 | Get all posts | GET | `/posts` | `200 OK` with a JSON array of posts |
+| 2 | Get one post | GET | `/posts/1` | `200 OK` with a single post object |
+| 3 | Create a post | POST | `/posts` | `201 Created` with the new post in the response |
+| 4 | Update a post | PUT | `/posts/1` | `200 OK` with the updated post |
+| 5 | Delete a post | DELETE | `/posts/1` | `200 OK` |
 
----
+JSONPlaceholder is a fake API: it answers write requests as if they worked but doesn't actually save anything, which makes it safe to practice on.
 
-## Skills Demonstrated
+### Request bodies
 
-* Creating and organizing API requests in Postman
-* Understanding HTTP methods (GET, POST, PUT, DELETE)
-* Working with REST APIs
-* Sending JSON request bodies
-* Reading and interpreting API responses
-* Verifying status codes
-* Documenting test scenarios and expected results
-* Exporting and managing Postman collections
-
----
-
-## API Used
-
-JSONPlaceholder (Free test API)
-https://jsonplaceholder.typicode.com/
-
----
-
-## Requests Tested
-
-### 1. GET All Posts
-
-**Endpoint:** `/posts`
-**Method:** `GET`
-
-**Purpose:**
-Retrieve a list of all posts.
-
-**Expected Result:**
-
-* Status Code: 200 OK
-* Response body contains a JSON array of post objects
-
----
-
-### 2. GET Single Post
-
-**Endpoint:** `/posts/1`
-**Method:** `GET`
-
-**Purpose:**
-Retrieve a specific post by ID.
-
-**Expected Result:**
-
-* Status Code: 200 OK
-* Response body contains a single JSON object with post details
-
----
-
-### 3. POST Create Post
-
-**Endpoint:** `/posts`
-**Method:** `POST`
-
-**Purpose:**
-Create a new post.
-
-**Request Body:**
+POST `/posts`:
 
 ```json
 {
@@ -80,22 +28,7 @@ Create a new post.
 }
 ```
 
-**Expected Result:**
-
-* Status Code: 201 Created (or similar success response)
-* Response returns the created post data
-
----
-
-### 4. PUT Update Post
-
-**Endpoint:** `/posts/1`
-**Method:** `PUT`
-
-**Purpose:**
-Update an existing post.
-
-**Request Body:**
+PUT `/posts/1`:
 
 ```json
 {
@@ -106,111 +39,55 @@ Update an existing post.
 }
 ```
 
-**Expected Result:**
+## How I tested
 
-* Status Code: 200 OK
-* Response shows updated post data
+I sent each request in Postman and checked the status code and response body against the expected result above. The screenshots below show each response. The checks were done by reading the responses; the collection doesn't contain automated Postman test scripts yet.
 
----
+## Running it yourself
 
-### 5. DELETE Post
-
-**Endpoint:** `/posts/1`
-**Method:** `DELETE`
-
-**Purpose:**
-Delete a post by ID.
-
-**Expected Result:**
-
-* Status Code: 200 OK (or 204 No Content)
-* Response confirms the request was accepted
-
----
-
-## Status Codes Observed
-
-* GET requests returned 200 OK
-* POST request returned a success response (resource created)
-* PUT request returned 200 OK
-* DELETE request returned a successful response
-
----
-
-## Project Structure
-
-```
-api-testing-basics/
-├── README.md
-├── collections/
-│   └── jsonplaceholder-api-tests.json
-└── screenshots/
-    ├── collection-overview.png
-    ├── get-all-posts.png
-    ├── get-single-post.png
-    ├── post-create-post.png
-    ├── put-update-post.png
-    └── delete-post.png
-```
-
----
+1. Install [Postman](https://www.postman.com/downloads/) (the free version is enough).
+2. Clone this repo, or download `collections/jsonplaceholder-api-tests.json`.
+3. In Postman, choose **Import** and select the JSON file.
+4. Open the **JSONPlaceholder API Tests** collection and send each request.
 
 ## Screenshots
 
-### Collection Overview
+### Collection overview
+![Collection overview](screenshots/1%20collection-overview.png)
 
-![Collection Overview](screenshots/collection-overview.png)
+### GET all posts
+![GET all posts](screenshots/2%20get-all-posts.png)
 
-### GET All Posts
+### GET one post
+![GET one post](screenshots/3%20get-single-post.png)
 
-![GET All Posts](screenshots/get-all-posts.png)
+### POST create a post
+![POST create a post](screenshots/4%20post-create-post.png)
 
-### GET Single Post
+### PUT update a post
+![PUT update a post](screenshots/5%20put-update-post.png)
 
-![GET Single Post](screenshots/get-single-post.png)
+### DELETE a post
+![DELETE a post](screenshots/6%20delete-post.png)
 
-### POST Create Post
+## Project structure
 
-![POST Create Post](screenshots/post-create-post.png)
+```
+.
+├── collections/
+│   └── jsonplaceholder-api-tests.json   # exported Postman collection (v2.1)
+├── screenshots/                         # one screenshot per request
+└── README.md
+```
 
-### PUT Update Post
+## What this project demonstrates
 
-![PUT Update Post](screenshots/put-update-post.png)
-
-### DELETE Post
-
-![DELETE Post](screenshots/delete-post.png)
-
----
-
-## QA Testing Focus
-
-This project was completed from a QA perspective to:
-
-* Validate API endpoint behavior
-* Confirm expected responses and status codes
-* Practice CRUD operations through API testing
-* Document test scenarios clearly for reproducibility
-
----
-
-## Key Concepts Practiced
-
-* Endpoints
-* HTTP methods
-* CRUD operations
-* JSON request and response structure
-* Status code validation
-* API workflow testing
-
----
-
-## What I Learned
-
-Through this project, I gained hands-on experience working with APIs using Postman. I improved my understanding of how HTTP methods interact with endpoints, how to structure requests, and how to verify responses from a QA perspective.
-
----
+- Building and organizing requests in a Postman collection
+- Using GET, POST, PUT and DELETE for create, read, update and delete operations
+- Sending JSON request bodies
+- Checking status codes and response bodies against expected results
+- Documenting test cases so someone else can repeat them
 
 ## Author
 
-JonD-33
+[JonD-33](https://github.com/JonD-33)
